@@ -1,0 +1,14 @@
+import { IsString, MinLength, IsEnum } from 'class-validator';
+import { UserRole } from '../entities/user.entities';  
+
+export class CreateUserDto {
+  @IsString()
+  name: string;
+
+  @IsString()
+  @MinLength(6)
+  password: string;
+
+  @IsEnum(UserRole)
+  role: UserRole;
+}
